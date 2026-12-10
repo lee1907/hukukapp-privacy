@@ -19,7 +19,7 @@
 <body>
 
 <h1>HukukApp Gizlilik Politikası</h1>
-<p class="update">Son güncelleme: 8 Aralık 2026</p>
+<p class="update">Son güncelleme: 10 Aralık 2026</p>
 
 <p>HukukApp ("Uygulama") olarak kullanıcılarımızın gizliliğine saygı duyuyor ve kişisel verilerini korumayı taahhüt ediyoruz. Bu gizlilik politikası, uygulamamızın hangi verileri topladığını, nasıl kullandığını, kimlerle paylaştığını ve nasıl koruduğunu açıklamaktadır.</p>
 
@@ -31,7 +31,8 @@
   <li><strong>İletişim bilgileri:</strong> E-posta adresi, telefon numarası, adres (il, ilçe, mahalle, sokak, bina no, daire no, posta kodu)</li>
   <li><strong>Profil bilgileri:</strong> Meslek, medeni durum</li>
   <li><strong>Belgeler:</strong> Kullanıcının oluşturduğu hukuki evraklar ve form verileri</li>
-  <li><strong>AI sohbet mesajları:</strong> Hukuk asistanına sorulan sorular (yalnızca cihazda işlenir)</li>
+  <li><strong>Asistan mesajları:</strong> Yerel hukuk asistanına sorulan sorular (yalnızca cihazda işlenir)</li>
+  <li><strong>Dosya Ekibi soruları ve eklenen belge metni:</strong> Yalnızca abonelikte, açık onayınızla ve yalnızca siz gönderdiğinizde; cevap üretilmesi için yurt dışındaki hizmet sağlayıcılarımıza iletilir (bkz. 4.1)</li>
 </ul>
 
 <h3>1.2 Otomatik Olarak Toplanan Veriler</h3>
@@ -86,11 +87,28 @@
 <tr><td>Firebase Remote Config</td><td>Google</td><td>Dinamik yapılandırma</td><td>Veri toplanmaz</td></tr>
 <tr><td>Google AdMob</td><td>Google</td><td>Reklam gösterimi</td><td>Reklam kimliği, cihaz bilgileri</td></tr>
 <tr><td>Google Play Billing</td><td>Google</td><td>Uygulama içi satın alma</td><td>Satın alma token'ları</td></tr>
+<tr><td>App Store</td><td>Apple</td><td>Uygulama içi satın alma (iPhone)</td><td>Satın alma işlem bilgileri</td></tr>
+<tr><td>Cloud Functions</td><td>Google (ABD)</td><td>Dosya Ekibi isteğinin iletilmesi, aylık kullanım hakkı</td><td>Soru ve belge metni (maskelenmiş), kullanıcı kimliği</td></tr>
+<tr><td>Claude API</td><td>Anthropic PBC (ABD)</td><td>Dosya Ekibi cevabının üretilmesi</td><td>Soru ve belge metni (maskelenmiş)</td></tr>
 <tr><td>Google Sign-In</td><td>Google</td><td>Google ile giriş</td><td>E-posta, ad, profil fotoğrafı</td></tr>
 <tr><td>Sentry</td><td>Sentry.io</td><td>Hata izleme (opsiyonel)</td><td>Hata izleri, ortam bilgisi</td></tr>
 </table>
 
-<p><strong>Önemli:</strong> AI Hukuk Asistanı tamamen cihazınızda çalışır. Sohbet mesajlarınız hiçbir harici sunucuya gönderilmez.</p>
+<p><strong>Önemli:</strong> Yerel AI Hukuk Asistanı tamamen cihazınızda çalışır; sohbet mesajlarınız hiçbir harici sunucuya gönderilmez. Yalnızca aşağıda anlatılan Dosya Ekibi özelliği, siz gönderdiğinizde internete bağlanır.</p>
+
+<h3>4.1 Dosya Ekibi (yapay zekâ incelemesi) ve yurt dışına aktarım</h3>
+<p>Dosya Ekibi abonelere sunulan, isteğe bağlı bir özelliktir. İlk kullanımda sizden açık onay istenir; onay vermezseniz özellik çalışmaz ve cihazda çalışan yerel asistanı kullanmaya devam edebilirsiniz.</p>
+<ul>
+  <li><strong>Gönderilen veri:</strong> Yazdığınız soru, seçtiğiniz bakış, eklediğiniz belgenin metni ve takip sorusu sorduğunuzda aynı ekrandaki bir önceki soru ile cevabı. Belgenin fotoğrafı ya da PDF dosyasının kendisi gönderilmez; metin cihazınızda okunur ve göndermeden önce size gösterilir.</li>
+  <li><strong>Gönderimden önce gizlenenler:</strong> T.C. kimlik numarası, IBAN, telefon numarası, e-posta adresi ve araç plakası cihazınızda [MASKELİ] olarak değiştirilir. Ad soyad ve adres gibi diğer bilgiler otomatik gizlenmez; göndermek istemiyorsanız metinden çıkarın.</li>
+  <li><strong>Alıcılar ve ülke:</strong> İstek, Google Cloud üzerinde çalışan sunucumuz (Firebase Cloud Functions, ABD) aracılığıyla Anthropic PBC'nin Claude API hizmetine (ABD) iletilir. Bu, kişisel verilerin yurt dışına aktarılması anlamına gelir.</li>
+  <li><strong>Amaç:</strong> Sorunuza cevap üretilmesi. Bu veriler reklam ya da profil oluşturma için kullanılmaz. Anthropic, ticari API koşulları gereği bu verileri modellerini eğitmek için kullanmaz.</li>
+  <li><strong>Saklama:</strong> Soru, belge metni ve cevap sunucularımızda saklanmaz. Aylık kullanım hakkı için yalnızca kullanıcı kimliği, ay, abonelik türü ve soru sayısı tutulur. Anthropic, kötüye kullanımı denetlemek için verileri kendi politikasındaki sınırlı süre boyunca saklayabilir.</li>
+  <li><strong>Hukuki sebep:</strong> Açık rızanız (KVKK m.5/1 ve m.9). Rızanızı geri almak için özelliği kullanmayı bırakmanız yeterlidir; dilerseniz hukukapp.app@gmail.com adresine yazarak da bildirebilirsiniz.</li>
+  <li><strong>Riskler:</strong> Veriler, Türkiye'deki koruma düzeyiyle aynı olmayabilecek bir ülkede işlenir. Sağlık bilgisi, ceza kaydı gibi özel nitelikli verileri yalnızca gerekli olduğu ölçüde paylaşmanızı öneririz.</li>
+</ul>
+<p>Dosya Ekibi'nin cevapları yapay zekâ önerisidir; hukuki danışmanlık yerine geçmez.</p>
+<p>Anthropic gizlilik politikası: <a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a></p>
 
 <p>Google'ın gizlilik politikası: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a><br>
 Firebase gizlilik politikası: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></p>
@@ -99,7 +117,7 @@ Firebase gizlilik politikası: <a href="https://firebase.google.com/support/priv
 <p>Uygulama, Google AdMob aracılığıyla reklam göstermektedir. AdMob, reklam hedefleme amacıyla cihaz kimliğinizi (Google Advertising ID) kullanabilir. Premium veya VIP aboneler reklamsız deneyim yaşar. Reklam tercihlerinizi cihazınızın ayarlarından yönetebilirsiniz.</p>
 
 <h2>6. Uygulama İçi Satın Alma</h2>
-<p>Abonelik ve satın alma işlemleri Google Play Billing üzerinden gerçekleştirilir. Ödeme bilgileriniz HukukApp tarafından toplanmaz veya saklanmaz; yalnızca Google Play tarafından işlenir.</p>
+<p>Abonelik ve satın alma işlemleri Android'de Google Play Billing, iPhone'da App Store üzerinden gerçekleştirilir. Ödeme bilgileriniz HukukApp tarafından toplanmaz veya saklanmaz; yalnızca Google Play ya da Apple tarafından işlenir.</p>
 
 <h2>7. KVKK Kapsamındaki Haklarınız</h2>
 <p>6698 sayılı Kişisel Verilerin Korunması Kanunu madde 11 uyarınca aşağıdaki haklara sahipsiniz:</p>
